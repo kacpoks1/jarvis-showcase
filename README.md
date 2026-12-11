@@ -7,6 +7,8 @@ Bez płatnych API i bez LLM: cała logika to Python, reguły i usługi self-host
 > To repozytorium to **wizytówka projektu**: opis, zanonimizowane diagramy i kilka wybranych modułów w wersji pokazowej.
 > Właściwy kod (z konfiguracją i danymi) jest w prywatnym repozytorium. Kod tutaj jest **tylko do wglądu** — patrz [LICENSE](LICENSE).
 
+Autor: **Kacper Abramowicz** (Fabryka Sztuk Wizualnych).
+
 📐 **Diagramy (interaktywne):** [docs/index.html](docs/index.html) — po włączeniu GitHub Pages także jako strona.
 
 ---
@@ -62,8 +64,8 @@ Telegram ──► bot.py (pętla, long polling)
 
 Panel WWW ──► app.py (Flask) ─► 4 blueprinty ─► web/ (Traccar, Immich, Actual, kalendarz, pogoda…)
 
-Docker Compose na mini-PC: Actual · Paperless-ngx · Traccar · Immich · Uptime Kuma · Pi-hole · Nginx Proxy Manager
-Dostęp z zewnątrz: VPN (ZeroTier); publicznie przez Cloudflare Tunnel tylko to, co musi być publiczne.
+Docker Compose na mini-PC: Actual · Paperless-ngx · Traccar · Immich · Uptime Kuma
+Usługi dostępne tylko w sieci domowej / przez VPN, wybrane publicznie za reverse proxy.
 ```
 
 Interaktywne diagramy: [architektura](docs/architektura.html) · [przepływy z Telegrama](docs/jarvis.html) · [Teams → Telegram](docs/teams.html) · [backup](docs/backup.html).
@@ -82,7 +84,7 @@ Interaktywne diagramy: [architektura](docs/architektura.html) · [przepływy z T
 
 Python 3.12 · Flask · Docker Compose · Telegram Bot API · Tesseract OCR · pdftotext · IMAP (IDLE) · Power Automate ·
 Actual Budget (+ actual-http-api) · Paperless-ngx · Traccar · Immich · Google Calendar API · Open-Meteo ·
-restic · rclone · Uptime Kuma · Pi-hole · Nginx Proxy Manager · ZeroTier · Cloudflare Tunnel · pytest · gitleaks · Archify (diagramy)
+restic · rclone · Uptime Kuma · pytest · gitleaks · Archify (diagramy)
 
 ## W liczbach
 
