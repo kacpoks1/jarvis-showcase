@@ -107,13 +107,15 @@ przez testy (w kontenerze, bez sieci), commit z gitleaks i dopiero potem restart
 
 ## Czego się nauczyłem
 
-> TODO — do uzupełnienia przez autora. Propozycje:
+1. Ograniczenia to też wymagania projektowe. Uczelnia blokuje Microsoft Graph API (wymaga zgody administratora), więc „normalne” podpięcie Teamsa odpadło. Zamiast obchodzić zabezpieczenia, zbudowałem most z narzędzi, które mam legalnie: Power Automate → mail → IMAP IDLE → bot. Działa szybciej niż powiadomienia z samego Teamsa.
 
-- TODO: jak formułować wymagania i kryteria akceptacji, żeby AI zrobiło dokładnie to, o co chodzi,
-- TODO: dlaczego testy na fikcyjnych danych i izolacja sekretów są ważniejsze niż kolejna funkcja,
-- TODO: projektowanie integracji „w granicach zasad” (Teams przez Power Automate zamiast obchodzenia zabezpieczeń),
-- TODO: backup to nie kopia, tylko udany test odtworzenia,
-- TODO: self-hosting w praktyce: DNS, VPN, reverse proxy, monitoring.
+2. Backup, którego nie odtworzyłeś, nie istnieje. Długo miałem „backup”, który leżał na tym samym serwerze co dane. Dopiero przy dokładaniu kopii offsite wyszło, że lokalny backup kopiował żywe bazy danych, więc odtworzenie mogło się nie udać. Teraz są spójne zrzuty baz, kopia zaszyfrowana poza domem i test odtworzenia, który porównuje sumy kontrolne.
+
+3. Testy dają odwagę do zmian. Przy ~300 testach mogłem pociąć plik bot.py z 3700 linii na moduły w jedno popołudnie, bez stresu, że coś po cichu przestanie działać. Bez testów bym tego nie ruszył.
+
+4. Bezpieczeństwo to głównie nawyki, nie narzędzia. Najwięcej potencjalnych wycieków było w drobiazgach: token na screenshocie, hasło wpisane nie tam, gdzie trzeba, brak filtra nadawców w mailach. Pomogły proste zasady: sekrety tylko w plikach .env, gitleaks przed każdym commitem, osobny klucz dla każdego repo i zasada „najmniejszych uprawnień” (np. dostęp do Google Drive tylko do plików backupu).
+
+5. Praca z AI to bardziej zarządzanie projektem niż pisanie kodu. Większość kodu napisał Claude Code działający na serwerze. Moja rola to była specyfikacja, pilnowanie zasad (backup przed zmianą, testy, żadnych sekretów w czacie), czytanie raportów i decyzje. Nauczyłem się, że im dokładniej opiszę problem i ograniczenia, tym lepszy wynik, a każdą zmianę i tak trzeba umieć ocenić samemu.
 
 ## Struktura repozytorium
 
